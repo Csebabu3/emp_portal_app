@@ -10,7 +10,7 @@
     <a href="/attendance/report" class="btn btn-primary mb-3">View Reports</a>
 
     <table class="table table-bordered table-hover">
-        <thead class="table-dark">
+        <thead class="table-success">
             <tr>
                 <th>Employee ID</th>
                 <th>Date</th>

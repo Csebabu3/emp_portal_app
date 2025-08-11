@@ -32,7 +32,7 @@
             <input type="time" name="check_out" class="form-control">
         </div>
         <button type="submit" class="btn btn-success">Save</button>
-        <a href="/attendance" class="btn btn-secondary">Back</a>
+        <a href="/attendance" class="btn btn-secondary mt-2">Back</a>
     </form>
 </body>
 </html>

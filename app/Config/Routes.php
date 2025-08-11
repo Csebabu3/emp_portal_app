@@ -52,6 +52,44 @@ $routes->group('leave', function($routes) {
 });
 
 
+$routes->group('payroll', ['namespace' => 'App\Controllers'], function($routes) {
+    $routes->get('/', 'PayrollController::index');
+    $routes->match(['get','post'], 'create', 'PayrollController::create');
+    $routes->get('view/(:num)', 'PayrollController::view/$1');
+});
+
+$routes->group('documents', ['namespace' => 'App\Controllers'], function($routes) {
+    $routes->get('/', 'DocumentController::index');
+    $routes->match(['get','post'], 'upload', 'DocumentController::upload');
+    $routes->get('download/(:num)', 'DocumentController::download/$1');
+});
+
+
+// $routes->group('announcements', ['namespace' => 'App\Controllers'], function($routes) {
+// $routes->get('/', 'AnnouncementsController::index');
+// $routes->match(['get', 'post'], 'announcements/create', 'AnnouncementsController::create');
+// $routes->get('announcements/delete/(:num)', 'AnnouncementsController::delete/$1');
+// });
+
+// $routes->group('', ['filter' => 'auth'], function($routes) {
+//   $routes->get('announcements', 'AnnouncementsController::index');
+//     $routes->get('announcements/create', 'AnnouncementsController::create');
+//     $routes->post('announcements/store', 'AnnouncementsController::store');
+//     $routes->get('announcements/edit/(:num)', 'AnnouncementsController::edit/$1');
+//     $routes->post('announcements/update/(:num)', 'AnnouncementsController::update/$1');
+//     $routes->get('announcements/delete/(:num)', 'AnnouncementsController::delete/$1');
+// });
+
+
+$routes->get('announcements', 'AnnouncementsController::index');
+
+
+
+
+
+
+
+
 
 
 
