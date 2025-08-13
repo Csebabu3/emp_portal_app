@@ -44,6 +44,7 @@ class AuthController extends BaseController
 
         if ($user && password_verify($password, $user['password'])) {
             $session->set([
+                'employee_id' => $user['id'],
                 'id'       => $user['id'],
                 'username' => $user['username'],
                 'role'     => $user['role'],

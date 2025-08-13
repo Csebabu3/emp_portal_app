@@ -85,6 +85,87 @@ $routes->get('announcements', 'AnnouncementsController::index');
 
 
 
+// Settings
+// Settings routes
+$routes->group('settings', ['namespace' => 'App\Controllers'], function($routes) {
+    $routes->get('/', 'SettingsController::index');
+    $routes->match(['get','post'], 'profile', 'SettingsController::profile');
+    $routes->match(['get','post'], 'change-password', 'SettingsController::changePassword');
+    $routes->match(['get','post'], 'system', 'SettingsController::system');
+});
+$routes->get('settings/profile', 'SettingsController::profile');
+$routes->post('settings/profile', 'SettingsController::updateProfile');
+
+$routes->get('settings/system', 'SettingsController::system');
+$routes->post('settings/system', 'SettingsController::updateSystem');
+
+
+
+
+
+// $routes->group('empemployee', ['filter' => 'auth'], function($routes) {
+//     $routes->get('empattendance', 'AttendanceController::index');
+//     $routes->get('empleave', 'AttendanceController::leave');
+//     $routes->post('empleave/apply', 'AttendanceController::applyLeave');
+// });
+// Employee Dashboard Routes
+$routes->group('employee', ['filter' => 'auth'], function($routes) {
+    // Attendance
+    $routes->get('attendance', 'EmpAttendanceController::attendance');
+    $routes->post('attendance/save', 'EmpAttendanceController::saveAttendance');
+
+    // Leave
+    $routes->get('leave', 'EmpAttendanceController::leave');
+    $routes->post('leave/apply', 'EmpAttendanceController::applyLeave');
+});
+
+
+// Tasks & Projects
+// Employee - protected with auth filter
+// Employee pages (requires auth filter if you use one)
+// Employee pages (requires auth filter if you use one)
+$routes->group('employee', ['filter' => 'auth'], function($routes) {
+    $routes->get('tasks', 'Employee\TaskController::index');
+    $routes->get('tasks/create', 'Employee\TaskController::create');
+    $routes->post('tasks/store', 'Employee\TaskController::store');
+    $routes->get('tasks/edit/(:num)', 'Employee\TaskController::edit/$1');
+    $routes->post('tasks/update/(:num)', 'Employee\TaskController::update/$1');
+    $routes->get('tasks/delete/(:num)', 'Employee\TaskController::delete/$1');
+    $routes->get('tasks/mark-complete/(:num)', 'Employee\TaskController::markComplete/$1');
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

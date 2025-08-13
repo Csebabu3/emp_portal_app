@@ -59,7 +59,8 @@ body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f9; }
   <a href="<?= site_url('payroll') ?>"><i class="fas fa-money-check-alt"></i> <span>Payroll</span></a>
   <a href="<?= site_url('documents') ?>"><i class="fas fa-file-alt"></i> <span>Documents</span></a>
   <a href="<?= site_url('announcements') ?>"><i class="fas fa-file-alt"></i> <span>Announcements</span></a>
-  <a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a>
+  <a href="<?= site_url('settings') ?>"><i class="fas fa-file-alt"></i> <span>Settings</span></a>
+  
   <a href="/logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
 </div>
 
