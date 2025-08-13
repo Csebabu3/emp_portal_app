@@ -53,8 +53,12 @@ body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f9; }
 <div class="sidebar" id="sidebar">
   <a href="#"><i class="fas fa-home"></i> <span>Dashboard</span></a>
 
-<a href="<?= site_url('salary-slips') ?>">
-    <i class="fas fa-user"></i> <span>Salary Slip</span>
+<a href="<?= site_url('employee/stats') ?>">
+    <i class="fas fa-user"></i> <span>quick Stats</span>
+</a>
+
+<a href="<?= site_url('announcements') ?>">
+    <i class="fas fa-user"></i> <span>Announcement</span>
 </a>
   
   <a href="<?= site_url('employee/attendance') ?>"><i class="fas fa-calendar-check"></i> <span>Attendance</span></a>
@@ -64,7 +68,7 @@ body { font-family: 'Segoe UI', sans-serif; background-color: #f4f6f9; }
   <i class="fas fa-plane-departure"></i> Task Management
 </a>
 
-  <a href="<?= site_url('documents') ?>"><i class="fas fa-file-alt"></i> <span>Documents</span></a>
+  <a href="<?= site_url('salary-slips') ?>"><i class="fas fa-file-alt"></i> <span>Salary Slip</span></a>
   <a href="<?= site_url('announcements') ?>"><i class="fas fa-bullhorn"></i> <span>Announcements</span></a>
   <a href="<?= site_url('settings') ?>"><i class="fas fa-cog"></i> <span>Settings</span></a>
   <a href="/logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>

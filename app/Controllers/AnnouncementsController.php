@@ -4,8 +4,9 @@ namespace App\Controllers;
 
 class AnnouncementsController extends BaseController
 {
-    public function index()
+    public function index(): string
     {
-        return view('announcements/index'); // Looks for app/Views/announcements.php
+        return view('announcements/creates');
     }
+    
 }

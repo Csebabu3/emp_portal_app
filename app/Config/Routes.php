@@ -81,7 +81,7 @@ $routes->group('documents', ['namespace' => 'App\Controllers'], function($routes
 // });
 
 
-$routes->get('announcements', 'AnnouncementsController::index');
+ 
 
 
 
@@ -132,6 +132,26 @@ $routes->group('employee', ['filter' => 'auth'], function($routes) {
     $routes->post('tasks/update/(:num)', 'Employee\TaskController::update/$1');
     $routes->get('tasks/delete/(:num)', 'Employee\TaskController::delete/$1');
     $routes->get('tasks/mark-complete/(:num)', 'Employee\TaskController::markComplete/$1');
+});
+
+$routes->group('employee', ['filter' => 'auth'], function($routes) {
+    $routes->get('stats', 'Employee\StatsController::index');
+});
+
+$routes->get('announcement', 'AnnouncementsController::index');
+
+
+$routes->group('announcements', ['filter' => 'auth'], function($routes) {
+    $routes->get('/', 'Announcements::index'); // All announcements
+    $routes->get('view/(:num)', 'Announcements::view/$1'); // Single announcement
+    $routes->get('urgent', 'Announcements::urgent'); // Urgent announcements
+});
+
+
+$routes->group('salary-slips', ['filter' => 'auth'], function($routes) {
+    $routes->get('/', 'SalarySlipController::index'); // List all slips
+    $routes->get('view/(:num)', 'SalarySlipController::view/$1'); // View single slip
+    $routes->get('download/(:num)', 'SalarySlipController::download/$1'); // Download PDF
 });
 
 
